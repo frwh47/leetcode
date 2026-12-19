@@ -1,9 +1,6 @@
 package p0234
 
-import "fmt"
-
-type Solution2 struct {
-}
+type Solution2 struct{}
 
 func (s *Solution2) isPalindrome(head *ListNode) bool {
 	if head == nil || head.Next == nil {
@@ -16,11 +13,8 @@ func (s *Solution2) isPalindrome(head *ListNode) bool {
 		fast = fast.Next.Next
 	}
 
-	//print(head)
 	secondHead := reverse(slow.Next)
 	slow.Next = nil
-	//print(head)
-	//print(secondHead)
 
 	ret := true
 	for p1, p2 := head, secondHead; p2 != nil; p1, p2 = p1.Next, p2.Next {
@@ -31,7 +25,6 @@ func (s *Solution2) isPalindrome(head *ListNode) bool {
 	}
 
 	slow.Next = reverse(secondHead)
-	//print(head)
 	return ret
 }
 
@@ -44,11 +37,4 @@ func reverse(head *ListNode) *ListNode {
 		dummy.Next = p
 	}
 	return dummy.Next
-}
-
-func print(head *ListNode) {
-	for p := head; p != nil; p = p.Next {
-		fmt.Print(p.Val, " -> ")
-	}
-	fmt.Println()
 }

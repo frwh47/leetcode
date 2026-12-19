@@ -1,10 +1,10 @@
 package p2095
 
-type ListNode struct {
-	Val  int
-	Next *ListNode
-}
+import "leetcode/golang/problems/common"
 
-type deleteMiddleNode interface {
-	deleteMiddle(head *ListNode) *ListNode
-}
+type (
+	ListNode         = common.ListNode
+	deleteMiddleNode interface {
+		deleteMiddle(head *ListNode) *ListNode
+	}
+)

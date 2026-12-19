@@ -1,9 +1,8 @@
 package p0234
 
-type ListNode struct {
-	Val  int
-	Next *ListNode
-}
+import "leetcode/golang/problems/common"
+
+type ListNode = common.ListNode
 
 type IsPalindrome interface {
 	isPalindrome(head *ListNode) bool
