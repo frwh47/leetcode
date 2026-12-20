@@ -2,6 +2,9 @@ package p1609
 
 import "leetcode/golang/problems/common"
 
-type isEvenOddTree interface {
-	isEvenOddTree(root *common.TreeNode) bool
-}
+type (
+	TreeNode      = common.TreeNode
+	isEvenOddTree interface {
+		isEvenOddTree(root *TreeNode) bool
+	}
+)

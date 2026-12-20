@@ -2,17 +2,15 @@ package p0098
 
 import (
 	"math"
-
-	"leetcode/golang/problems/common"
 )
 
 type Solution1 struct{}
 
-func (s *Solution1) isValidBST(root *common.TreeNode) bool {
+func (s *Solution1) isValidBST(root *TreeNode) bool {
 	return helper(root, math.MinInt, math.MaxInt)
 }
 
-func helper(root *common.TreeNode, min, max int) bool {
+func helper(root *TreeNode, min, max int) bool {
 	if root == nil {
 		return true
 	}

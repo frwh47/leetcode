@@ -1,16 +1,12 @@
 package p1609
 
-import (
-	"leetcode/golang/problems/common"
-)
-
 type Solution2 struct{}
 
-func (s *Solution2) isEvenOddTree(root *common.TreeNode) bool {
+func (s *Solution2) isEvenOddTree(root *TreeNode) bool {
 	if root == nil {
 		return false
 	}
-	queue := &[]*common.TreeNode{}
+	queue := &[]*TreeNode{}
 	*queue = append(*queue, root)
 
 	level := 0
@@ -25,12 +21,12 @@ func (s *Solution2) isEvenOddTree(root *common.TreeNode) bool {
 	return true
 }
 
-func visitByLevel(queue *[]*common.TreeNode, level int, processLevel func(p1, p2 *common.TreeNode, level int) bool) bool {
+func visitByLevel(queue *[]*TreeNode, level int, processLevel func(p1, p2 *TreeNode, level int) bool) bool {
 	if len(*queue) == 0 {
 		return true
 	}
 
-	var prev *common.TreeNode = nil
+	var prev *TreeNode = nil
 	for i, size := 0, len(*queue); i < size; i++ {
 		node := (*queue)[0]
 		*queue = (*queue)[1:]
@@ -51,7 +47,7 @@ func visitByLevel(queue *[]*common.TreeNode, level int, processLevel func(p1, p2
 	return true
 }
 
-func processLevel(p1, p2 *common.TreeNode, level int) bool {
+func processLevel(p1, p2 *TreeNode, level int) bool {
 	if level%2 == 0 {
 		// even row
 		if p1 != nil && p1.Val%2 == 1 {

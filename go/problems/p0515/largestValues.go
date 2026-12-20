@@ -2,6 +2,9 @@ package p0515
 
 import "leetcode/golang/problems/common"
 
-type largestValues interface {
-	largestValues(root *common.TreeNode) []int
-}
+type (
+	TreeNode      = common.TreeNode
+	largestValues interface {
+		largestValues(root *TreeNode) []int
+	}
+)

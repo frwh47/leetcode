@@ -1,17 +1,14 @@
 package p0513
 
-import "leetcode/golang/problems/common"
+type Solution3 struct{}
 
-type Solution3 struct {
-}
-
-func (s *Solution3) findBottomLeftValue(root *common.TreeNode) int {
+func (s *Solution3) findBottomLeftValue(root *TreeNode) int {
 	if root == nil {
 		return 0
 	}
 
-	var bottomLeftNode *common.TreeNode = nil
-	queue := []*common.TreeNode{}
+	var bottomLeftNode *TreeNode = nil
+	queue := []*TreeNode{}
 	queue = append(queue, root)
 
 	for len(queue) > 0 {

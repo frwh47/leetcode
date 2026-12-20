@@ -1,13 +1,11 @@
 package p0098
 
-import "leetcode/golang/problems/common"
-
 type Solution2 struct{}
 
-func (s *Solution2) isValidBST(root *common.TreeNode) bool {
-	var pre *common.TreeNode = nil
-	var visitInOrder func(root *common.TreeNode) bool
-	visitInOrder = func(root *common.TreeNode) bool {
+func (s *Solution2) isValidBST(root *TreeNode) bool {
+	var pre *TreeNode = nil
+	var visitInOrder func(root *TreeNode) bool
+	visitInOrder = func(root *TreeNode) bool {
 		if root == nil {
 			return true
 		}

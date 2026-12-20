@@ -1,17 +1,14 @@
 package p0515
 
-import "leetcode/golang/problems/common"
+type Solution1 struct{}
 
-type Solution1 struct {
-}
-
-func (s *Solution1) largestValues(root *common.TreeNode) []int {
+func (s *Solution1) largestValues(root *TreeNode) []int {
 	largestInEachRow := []int{}
 	if root == nil {
 		return largestInEachRow
 	}
 
-	queue := []*common.TreeNode{}
+	queue := []*TreeNode{}
 	queue = append(queue, root)
 
 	for len(queue) > 0 {

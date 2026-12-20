@@ -1,19 +1,16 @@
 package p0513
 
-import "leetcode/golang/problems/common"
+type Solution1 struct{}
 
-type Solution1 struct {
-}
-
-func (s *Solution1) findBottomLeftValue(root *common.TreeNode) int {
+func (s *Solution1) findBottomLeftValue(root *TreeNode) int {
 	if root == nil {
 		return 0
 	}
 	maxHeight := 0
-	var leftMostNode *common.TreeNode = nil
+	var leftMostNode *TreeNode = nil
 
-	var dfs func(root *common.TreeNode, height int)
-	dfs = func(root *common.TreeNode, height int) {
+	var dfs func(root *TreeNode, height int)
+	dfs = func(root *TreeNode, height int) {
 		if root == nil {
 			return
 		}

@@ -1,14 +1,12 @@
 package p1609
 
-import "leetcode/golang/problems/common"
-
 type Solution1 struct{}
 
-func (s *Solution1) isEvenOddTree(root *common.TreeNode) bool {
+func (s *Solution1) isEvenOddTree(root *TreeNode) bool {
 	if root == nil {
 		return false
 	}
-	queue := []*common.TreeNode{}
+	queue := []*TreeNode{}
 	queue = append(queue, root)
 
 	for len(queue) > 0 {
