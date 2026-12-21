@@ -2,8 +2,8 @@ package p0649
 
 type Solution1 struct{}
 
-// 时间复杂度 O(N*N)  删除对手时会移动元素，导致O(N*N)
-// 空间复杂度 O(N)
+// 时间复杂度 O(N*N)  删除对手时会移动元素
+// 空间复杂度 O(N) senate转为切片
 func (s *Solution1) predictPartyVictory(senate string) string {
 	if len(senate) < 1 {
 		return ""

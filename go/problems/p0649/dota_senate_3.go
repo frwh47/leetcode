@@ -3,7 +3,7 @@ package p0649
 type Solution3 struct{}
 
 // 时间复杂度 O(N*N)
-// 空间复杂度 O(N)
+// 空间复杂度 O(N)  senate转为切片
 func (s *Solution3) predictPartyVictory(senate string) string {
 	n := len(senate)
 	if n < 1 {
@@ -20,26 +20,26 @@ func (s *Solution3) predictPartyVictory(senate string) string {
 		}
 	}
 
-	banR, banD := 0, 0
+	pendingBanR, pendingBanD := 0, 0
 	for rCount > 0 && dCount > 0 {
 		for i := 0; i < n && rCount > 0 && dCount > 0; i++ {
 			if table[i] == 'P' {
 				continue
 			}
 			if table[i] == 'R' {
-				if banR > 0 {
-					banR--
+				if pendingBanR > 0 {
+					pendingBanR--
 					table[i] = 'P'
 				} else {
-					banD++
+					pendingBanD++
 					dCount--
 				}
 			} else {
-				if banD > 0 {
-					banD--
+				if pendingBanD > 0 {
+					pendingBanD--
 					table[i] = 'P'
 				} else {
-					banR++
+					pendingBanR++
 					rCount--
 				}
 			}

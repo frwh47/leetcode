@@ -15,6 +15,8 @@ int ping(int t) 在时间 t 添加一个新请求，其中 t 表示以毫秒为�
 [null, 1, 2, 3, 3]
 
 ## 解题思路
+用一个slice记录Ping的时间t，因为t是递增的，先追加到尾部，
+再从头部查找大于等于t-3000的值，截断前面小于t-3000的
 
 ## 解法1
 ```go
@@ -42,4 +44,3 @@ func (this *RecentCounter) Ping(t int) int {
   return len(this.data)
 }
 ```
-

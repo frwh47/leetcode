@@ -27,6 +27,6 @@ func Test_1(t *testing.T) {
 
 func solutions() []dotaSenate {
 	return []dotaSenate{
-		&Solution1{}, &Solution2{}, &Solution3{},
+		&Solution1{}, &Solution2{}, &Solution3{}, &Solution4{}, &Solution5{},
 	}
 }

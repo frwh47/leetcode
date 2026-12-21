@@ -2,8 +2,9 @@ package p0649
 
 type Solution2 struct{}
 
+// 最佳方案
 // 时间复杂度 O(N)
-// 空间复杂度 O(N)
+// 空间复杂度 O(N) 两个队列
 func (s *Solution2) predictPartyVictory(senate string) string {
 	n := len(senate)
 	if n == 0 {
