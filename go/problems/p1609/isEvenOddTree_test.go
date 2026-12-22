@@ -8,7 +8,7 @@ import (
 )
 
 func TestIsEvenOddTree(t *testing.T) {
-	data := []int{}
+	data := []any{}
 	root := common.BuildTree(data)
 	expected := false
 
@@ -19,7 +19,7 @@ func TestIsEvenOddTree(t *testing.T) {
 }
 
 func TestIsEvenOddTree_2(t *testing.T) {
-	data := []int{1, 10, 4, 3, 5, 7, 9, 12, 10, 8, 6, 4, 2}
+	data := []any{1, 10, 4, 3, 5, 7, 9, 12, 10, 8, 6, 4, 2}
 	root := common.BuildTree(data)
 	expected := true
 

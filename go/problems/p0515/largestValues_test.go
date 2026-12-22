@@ -8,7 +8,7 @@ import (
 )
 
 func TestLargestValues_1(t *testing.T) {
-	data := []int{1, 2, 3, 4, 5, 6, 7, 8}
+	data := []any{1, 2, 3, 4, 5, 6, 7, 8}
 	root := common.BuildTree(data)
 	expected := []int{1, 3, 7, 8}
 	for _, s := range build() {
@@ -18,7 +18,7 @@ func TestLargestValues_1(t *testing.T) {
 }
 
 func TestLargestValues_2(t *testing.T) {
-	data := []int{9, 8, 7, 6, 5, 4, 3, 2, 1}
+	data := []any{9, 8, 7, 6, 5, 4, 3, 2, 1}
 	root := common.BuildTree(data)
 	expected := []int{9, 8, 6, 2}
 	for _, s := range build() {

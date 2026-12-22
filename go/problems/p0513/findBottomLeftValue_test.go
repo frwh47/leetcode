@@ -8,9 +8,9 @@ import (
 )
 
 func TestFindBottomLeftValue_1(t *testing.T) {
-	data := []int{0}
+	data := []any{4}
 	root := common.BuildTree(data)
-	expected := 0
+	expected := 4
 	for _, s := range build() {
 		actual := s.findBottomLeftValue(root)
 		assert.Equal(t, expected, actual)
@@ -18,7 +18,7 @@ func TestFindBottomLeftValue_1(t *testing.T) {
 }
 
 func TestFindBottomLeftValue_2(t *testing.T) {
-	data := []int{0, 1, 2, 3, 4, 5}
+	data := []any{0, 1, 2, 3, 4, 5}
 	root := common.BuildTree(data)
 	expected := 3
 	for _, s := range build() {
