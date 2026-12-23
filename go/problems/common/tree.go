@@ -96,3 +96,32 @@ func TreeNodeString(node *TreeNode) string {
 
 	return sb.String()
 }
+
+func TreeToSlice(root *TreeNode) []any {
+	if root == nil {
+		return []any{}
+	}
+	arr := make([]any, 0, 64)
+	queue := make([]*TreeNode, 0, 64)
+	queue = append(queue, root)
+	for len(queue) > 0 {
+		qn := len(queue)
+		for i := 0; i < qn; i++ {
+			node := queue[i]
+			if node == nil {
+				arr = append(arr, nil)
+			} else {
+				arr = append(arr, node.Val)
+				queue = append(queue, node.Left)
+				queue = append(queue, node.Right)
+			}
+		}
+		queue = queue[qn:]
+	}
+
+	end := len(arr) - 1
+	for end >= 0 && arr[end] == nil {
+		end--
+	}
+	return arr[:end+1]
+}
