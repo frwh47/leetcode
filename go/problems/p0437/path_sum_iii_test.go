@@ -22,6 +22,6 @@ func Test_1(t *testing.T) {
 
 func solutions() []pathSum {
 	return []pathSum{
-		&Solution1{}, &Solution2{}, &Solution3{},
+		&Solution1{}, &Solution2{}, &Solution3{}, &Solution4{},
 	}
 }

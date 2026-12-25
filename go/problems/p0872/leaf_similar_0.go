@@ -3,7 +3,7 @@ package p0872
 type Solution0 struct{}
 
 // 时间复杂度 O(N1+N2) 节点数
-// 空间复杂度 O(H1+H2) 树的高度
+// 空间复杂度 O(H1+H2) 树的高度 最坏情况 O(N1+N2)
 func (so *Solution0) leafSimilar(root1, root2 *TreeNode) bool {
 	stack1 := make([]*TreeNode, 0, 16)
 	stack2 := make([]*TreeNode, 0, 16)
@@ -33,7 +33,7 @@ func nextLeaf(stack *[]*TreeNode) int {
 			return node.Val
 		}
 
-		// 先序遍历，parent->left->right
+		// 先序遍历，parent->left->right，入栈时先右后左，出栈才是先左后右
 		if node.Right != nil {
 			*stack = append(*stack, node.Right)
 		}

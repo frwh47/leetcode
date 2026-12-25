@@ -2,6 +2,9 @@ package p0437
 
 type Solution1 struct{}
 
+// 
+// 时间复杂度 O(N*H)
+// 空间复杂度 O(H*H)
 func (so *Solution1) pathSum(root *TreeNode, target int) int {
 	return dfs1(root, target, nil)
 }
